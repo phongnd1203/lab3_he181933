@@ -17,7 +17,6 @@ export function Students({
   const major = params.get("major") ?? "";
   const sort = params.get("sort") ?? "default";
 
-  // Any filter change resets to page 1; empty/default values are dropped from the URL.
   const update = (key, value) =>
     setParams(
       (prev) => {
@@ -105,7 +104,10 @@ export function Students({
           ))}
         </Row>
       )}
-      <Pagination page={page} totalPages={totalPages} onChange={(p) => update("page", p > 1 ? String(p) : "")}
+      <Pagination
+        page={page}
+        totalPages={totalPages}
+        onChange={(p) => update("page", p > 1 ? String(p) : "")}
       />
     </>
   );

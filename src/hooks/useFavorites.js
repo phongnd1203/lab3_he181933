@@ -6,7 +6,9 @@ const STORAGE_KEY = "favoriteStudentIds";
 function loadFavorites() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(saved) ? saved.filter((id) => typeof id === "string") : [];
+    return Array.isArray(saved)
+      ? saved.filter((id) => typeof id === "string")
+      : [];
   } catch {
     return [];
   }
@@ -19,7 +21,7 @@ export function FavoritesProvider({ children }) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(favoriteIds));
     } catch {
-      // storage full or blocked (e.g. private mode): keep working in memory
+      //
     }
   }, [favoriteIds]);
 
