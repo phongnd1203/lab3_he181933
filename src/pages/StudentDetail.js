@@ -19,7 +19,12 @@ export function StudentDetail() {
 
   return (
     <>
-      <Button as={Link} to="/students" variant="outline-secondary" className="mb-4">
+      <Button
+        as={Link}
+        to="/students"
+        variant="outline-secondary"
+        className="mb-4"
+      >
         ← Back to Students
       </Button>
       <Row className="g-4 align-items-center">
@@ -34,6 +39,7 @@ export function StudentDetail() {
           />
         </Col>
         <Col md={8}>
+          <h1>Student Information</h1>
           <Table bordered striped>
             <tbody>
               <tr>
