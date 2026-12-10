@@ -1,9 +1,27 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const FavoritesContext = createContext(null);
+const STORAGE_KEY = "favoriteStudentIds";
+
+function loadFavorites() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(saved) ? saved.filter((id) => typeof id === "string") : [];
+  } catch {
+    return [];
+  }
+}
 
 export function FavoritesProvider({ children }) {
-  const [favoriteIds, setFavoriteIds] = useState([]);
+  const [favoriteIds, setFavoriteIds] = useState(loadFavorites);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(favoriteIds));
+    } catch {
+      // storage full or blocked (e.g. private mode): keep working in memory
+    }
+  }, [favoriteIds]);
 
   const isFavorite = (id) => favoriteIds.includes(id);
   const toggleFavorite = (id) =>

@@ -8,8 +8,8 @@ export function Navbar() {
   return (
     <BsNavbar bg="dark" variant="dark" expand="md">
       <Container>
-        <BsNavbar.Brand as={Link} to="/">
-          Student Management System
+        <BsNavbar.Brand as={Link} to="/" className="fw-bold">
+          <span>🎓</span> Student Management System
         </BsNavbar.Brand>
         <BsNavbar.Toggle aria-controls="main-nav" />
         <BsNavbar.Collapse id="main-nav">
