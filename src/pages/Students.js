@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { Row, Col, Form } from "react-bootstrap";
+import { useSearchParams } from "react-router-dom";
 import students from "../data/student";
 import { StudentCard } from "../components/StudentCard";
 import { Pagination } from "../components/Pagination";
@@ -12,10 +12,23 @@ export function Students({
   list = students,
   emptyMessage = "No students match your filters.",
 }) {
-  const [name, setName] = useState("");
-  const [major, setMajor] = useState("");
-  const [sort, setSort] = useState("default");
-  const [page, setPage] = useState(1);
+  const [params, setParams] = useSearchParams();
+  const name = params.get("name") ?? "";
+  const major = params.get("major") ?? "";
+  const sort = params.get("sort") ?? "default";
+
+  // Any filter change resets to page 1; empty/default values are dropped from the URL.
+  const update = (key, value) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value && value !== "default") next.set(key, value);
+        else next.delete(key);
+        if (key !== "page") next.delete("page");
+        return next;
+      },
+      { replace: true },
+    );
 
   const query = name.trim().toLowerCase();
   const shown = list.filter(
@@ -26,7 +39,10 @@ export function Students({
     shown.sort((a, b) => (sort === "asc" ? a.gpa - b.gpa : b.gpa - a.gpa));
   }
   const totalPages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE));
-  if (page > totalPages) setPage(totalPages);
+  const page = Math.min(
+    Math.max(1, parseInt(params.get("page"), 10) || 1),
+    totalPages,
+  );
   const pageItems = shown.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   return (
@@ -39,20 +55,14 @@ export function Students({
             placeholder="Search by name"
             aria-label="Search by name"
             value={name}
-            onChange={(e) => {
-              setName(e.target.value);
-              setPage(1);
-            }}
+            onChange={(e) => update("name", e.target.value)}
           />
         </Col>
         <Col xs={6} md={3}>
           <Form.Select
             aria-label="Filter by major"
             value={major}
-            onChange={(e) => {
-              setMajor(e.target.value);
-              setPage(1);
-            }}
+            onChange={(e) => update("major", e.target.value)}
           >
             <option value="">All majors</option>
             {majors.map((m) => (
@@ -66,10 +76,7 @@ export function Students({
           <Form.Select
             aria-label="Sort by GPA"
             value={sort}
-            onChange={(e) => {
-              setSort(e.target.value);
-              setPage(1);
-            }}
+            onChange={(e) => update("sort", e.target.value)}
           >
             <option value="default">Sort: Default</option>
             <option value="asc">GPA: Low to High</option>
@@ -98,7 +105,8 @@ export function Students({
           ))}
         </Row>
       )}
-      <Pagination page={page} totalPages={totalPages} onChange={setPage} />
+      <Pagination page={page} totalPages={totalPages} onChange={(p) => update("page", p > 1 ? String(p) : "")}
+      />
     </>
   );
 }

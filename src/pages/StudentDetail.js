@@ -1,6 +1,12 @@
-import { Row, Col, Table, Badge, Button, Alert } from "react-bootstrap";
+import { Row, Col, Table, Button, Alert } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
 import students from "../data/student";
+
+const majorNames = {
+  SE: "Software Engineering",
+  BA: "Business Administration",
+  MC: "Multimedia Communications",
+};
 
 export function StudentDetail() {
   const { id } = useParams();
@@ -53,7 +59,7 @@ export function StudentDetail() {
               <tr>
                 <th scope="row">Major</th>
                 <td>
-                  <Badge bg="primary">{student.major}</Badge>
+                  {student.major} ({majorNames[student.major] ?? "Unknown"})
                 </td>
               </tr>
               <tr>
