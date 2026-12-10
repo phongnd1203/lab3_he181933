@@ -21,7 +21,7 @@ export function StudentCard({ student }) {
           />
           <div>
             <Card.Subtitle className="text-muted mb-1">{id}</Card.Subtitle>
-            <Card.Title className="mb-2">{name}</Card.Title>
+            <Card.Title className="mb-2 text-nowrap">{name}</Card.Title>
             <div className="d-flex justify-content-between align-items-start mb-2">
               <Badge bg="primary">{major}</Badge>
               <Card.Text>
